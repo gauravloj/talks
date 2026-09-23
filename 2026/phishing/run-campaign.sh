@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# run-campaign.sh — automate the LOCAL GoPhish demo campaign end-to-end via the REST API.
+# run-campaign.sh - automate the LOCAL GoPhish demo campaign end-to-end via the REST API.
 #
 # SAFE / LOCAL ONLY. This talks to the Docker stack in this folder (docker-compose.yml):
 #   - GoPhish admin/API : https://127.0.0.1:3333  (self-signed TLS -> curl -k)
@@ -8,7 +8,7 @@
 #   - Mailpit SMTP sink : mailpit:1025            (nothing leaves the machine)
 # It uses fictional data only. Do NOT point it at anything you are not authorized to test.
 #
-# What it does (idempotent — safe to re-run):
+# What it does (idempotent - safe to re-run):
 #   1. Preflight (tools, API key, stack reachable, demo assets present)
 #   2. Optionally deletes any prior objects with the same names (clean re-run)
 #   3. Creates: Sending Profile -> Landing Page -> Email Template -> Group -> Campaign
@@ -37,7 +37,7 @@ ASSET_DIR="${ASSET_DIR:-demo-assets}"
 LANDING_HTML="${LANDING_HTML:-$ASSET_DIR/landing-page.html}"
 EMAIL_HTML="${EMAIL_HTML:-$ASSET_DIR/email-template.html}"
 
-# Object names — kept STABLE so re-runs replace cleanly rather than pile up duplicates.
+# Object names - kept STABLE so re-runs replace cleanly rather than pile up duplicates.
 SP_NAME="Local Mailpit"
 LP_NAME="Acme Verify (demo)"
 TPL_NAME="Mailbox Full Lure (demo)"
@@ -121,12 +121,12 @@ code=$(curl -sk -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $API_KE
 case "$code" in
   200) ok "admin API reachable and API key accepted" ;;
   401|403) die "API key rejected (HTTP $code). Re-copy it from the Admin UI." ;;
-  000) die "cannot reach $ADMIN_URL — is the stack up?  docker compose up -d" ;;
+  000) die "cannot reach $ADMIN_URL - is the stack up?  docker compose up -d" ;;
   *)   die "unexpected response from admin API (HTTP $code)" ;;
 esac
 
 # ---------- Clean mode ----------
-# Always delete in dependency order (campaign first — it references the others).
+# Always delete in dependency order (campaign first - it references the others).
 clean() {
   log "Removing any existing demo objects"
   delete_by_name campaigns "$CAMPAIGN_NAME"
@@ -144,7 +144,7 @@ fi
 
 [[ -f "$LANDING_HTML" ]] || die "landing page not found: $LANDING_HTML"
 [[ -f "$EMAIL_HTML"   ]] || die "email template not found: $EMAIL_HTML"
-grep -q '{{.URL}}' "$EMAIL_HTML" || warn "email template has no {{.URL}} placeholder — clicks won't be tracked"
+grep -q '{{.URL}}' "$EMAIL_HTML" || warn "email template has no {{.URL}} placeholder - clicks won't be tracked"
 
 # ---------- Build + create objects ----------
 clean   # ensure a clean slate so this run is idempotent
@@ -178,7 +178,7 @@ grp_payload=$(jq -n --arg name "$GRP_NAME" --arg fn "$T_FIRST" --arg ln "$T_LAST
 }')
 create groups "$grp_payload" "Group '$GRP_NAME'" >/dev/null
 
-# 5) Campaign — references the above BY NAME, launches now.
+# 5) Campaign - references the above BY NAME, launches now.
 launch_date=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 camp_payload=$(jq -n --arg name "$CAMPAIGN_NAME" --arg url "$PHISH_URL" --arg ld "$launch_date" \
   --arg sp "$SP_NAME" --arg lp "$LP_NAME" --arg tpl "$TPL_NAME" --arg grp "$GRP_NAME" '{
@@ -187,7 +187,7 @@ camp_payload=$(jq -n --arg name "$CAMPAIGN_NAME" --arg url "$PHISH_URL" --arg ld
 }')
 log "Launching campaign '$CAMPAIGN_NAME'"
 camp_id=$(create campaigns "$camp_payload" "Campaign '$CAMPAIGN_NAME'")
-ok "campaign launched — email should now be in Mailpit (http://localhost:8025)"
+ok "campaign launched - email should now be in Mailpit (http://localhost:8025)"
 
 # ---------- Optionally simulate the victim ----------
 if [[ "$SIMULATE" -eq 1 ]]; then
