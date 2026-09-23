@@ -46,7 +46,7 @@ CAMPAIGN_NAME="Awareness Demo"
 
 # Fictional target + sender (all invented).
 T_FIRST="Alex"; T_LAST="Rivera"; T_EMAIL="alex@demo.example"; T_POS="Finance"
-FROM_ADDR="IT Support <it-support@company-helpdesk.example>"
+FROM_ADDR="it-support@company.com"
 SMTP_HOST="mailpit:1025"
 SUBJECT="Action Required: Your Mailbox Is Almost Full"
 FAKE_PASSWORD="FakePassw0rd!"
