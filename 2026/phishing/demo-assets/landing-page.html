@@ -1,0 +1,69 @@
+<!--
+  SIMULATED — FOR TRAINING ONLY.
+  Fictional login page for a GoPhish awareness demo. NOT a clone of any real site.
+  Import this via GoPhish → Landing Pages → Import Site (paste this HTML), then tick
+  "Capture Submitted Data" so the demo shows credentials being captured. Set a harmless
+  redirect (e.g. https://example.com).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Corp — Account Verification</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #eef2f7; color: #1f2933;
+    }
+    .banner {
+      position: fixed; top: 0; left: 0; right: 0; text-align: center;
+      background: #fde68a; color: #7c4a03; font-weight: 700; font-size: 13px;
+      letter-spacing: .04em; padding: 8px; border-bottom: 1px solid #f59e0b;
+    }
+    .card {
+      background: #fff; width: 360px; max-width: 92vw; padding: 32px 28px;
+      border-radius: 10px; box-shadow: 0 10px 30px rgba(16,24,40,.12);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 8px; background: #2563eb; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800;
+    }
+    .brand h1 { font-size: 18px; margin: 0; }
+    p.sub { margin: 0 0 20px; color: #52606d; font-size: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+    input {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd2d9; border-radius: 7px;
+      font-size: 14px;
+    }
+    input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+    button {
+      width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 7px;
+      background: #2563eb; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .foot { margin-top: 18px; text-align: center; font-size: 12px; color: #7b8794; }
+  </style>
+</head>
+<body>
+  <div class="banner">SIMULATED — FOR TRAINING ONLY · This is a safe phishing awareness demo</div>
+  <div class="card">
+    <div class="brand">
+      <div class="logo">A</div>
+      <h1>Acme Corp Mail</h1>
+    </div>
+    <p class="sub">Verify your account to continue and free up mailbox space.</p>
+    <form method="post" action="">
+      <label for="username">Work email</label>
+      <input id="username" name="username" type="email" placeholder="you@acme.example" autocomplete="off" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="off" required>
+      <button type="submit">Verify my account</button>
+    </form>
+    <div class="foot">© Acme Corp (fictional) · Do not enter real credentials</div>
+  </div>
+</body>
+</html>
