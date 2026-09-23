@@ -1,11 +1,11 @@
 # GoPhish Setup
 
-A guide to run a local phishing-simulation using GoPhish is the main tool in use.
+A guide to run a local phishing-simulation using GoPhish as the main tool in use.
 
 
 > NOTE: This setup is only for demo purpose for cybersecurity professionals and is not intended
-> to encourage anyone to perform harmful activities. Any use of this tool, even as a simulation
-> for awareness, requires explicit approval from relevant organization/teams.
+> to encourage anyone to perform harmful activities. Using this tool, as a simulation
+> for awareness, requires explicit approval from relevant organizations/teams.
 
 ---
 
@@ -48,14 +48,14 @@ Campaigns, templates, and groups can be fully scripted.
 ### Links:
 - Website: [getgophish.com](getgophish.com)
 - [GoPhish - Github](github.com/gophish/gophish/)
-· [GoPhish documentation](docs.getgophish.com)
+- [GoPhish documentation](docs.getgophish.com)
 
 
 ---
 
 ## Simulation
 
-## Configuration
+### Configuration
 This repo ships a ready-to-run Docker stack so the demo email actually arrives in a local inbox
 (via `Mailpit`, a mail catcher/SMTP sink).
 
@@ -85,10 +85,6 @@ docker compose pull        # fetch images
 docker compose up -d        # start GoPhish + Mailpit
 ```
 
-> **Apple Silicon note:** if `docker compose pull` says the `gophish/gophish` image has no arm64
-> variant, open `docker-compose.yml` and uncomment the `# platform: linux/amd64` line under the
-> `gophish` service, then re-run `docker compose up -d` (it runs emulated — fine for a demo).
-
 ### Get the admin password and log in
 On first run GoPhish prints a random admin password to its logs:
 
@@ -96,7 +92,7 @@ On first run GoPhish prints a random admin password to its logs:
 docker compose logs gophish | grep -i "password"
 ```
 
-Then open `https://127.0.0.1:3333`, accept the self-signed-cert warning, and log in as `admin`
+Then open `https://localhost:3333`, accept the self-signed-cert warning, and log in as `admin`
 with that password. Set a new password when prompted.
 
 ### Local Inbox
@@ -126,7 +122,7 @@ Mailpit's inbox UI is at `http://localhost:8025`.
 
 ### Scripted Campaign
 
-Instead of the UI you can drive the API from the host.  Refer to `./run-campaign.sh`
+Instead of the UI you can drive the API from the host.  Refer to [./run-campaign.sh](./run-campaign.sh).
 
 
 ## Verify the stack
