@@ -33,6 +33,7 @@ set -euo pipefail
 ADMIN_URL="${GOPHISH_ADMIN_URL:-https://127.0.0.1:3333}"
 PHISH_URL="${GOPHISH_PHISH_URL:-http://localhost:8080}"
 API_KEY="${GOPHISH_API_KEY:-}"
+API_KEY="b9acf70429a4a755c7c8311229971ea9c04d1a919e2b713a65577cf0d5dac376"
 ASSET_DIR="${ASSET_DIR:-demo-assets}"
 LANDING_HTML="${LANDING_HTML:-$ASSET_DIR/landing-page.html}"
 EMAIL_HTML="${EMAIL_HTML:-$ASSET_DIR/email-template.html}"

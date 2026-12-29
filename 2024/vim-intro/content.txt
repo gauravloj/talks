@@ -1,0 +1,83 @@
+---- Topics to cover:
+1. History: ed, ex, vi, vim, nano, pico, emacs, etc.
+2. Creators of the text editors
+3. Other text editors: vscode, intellij, kakoune, helix, webstorm, pycharm, Nova, sublime, atom, eclipse, notepad++, nano, pico, etc.
+4. Why people use vim
+5. why home row keys are important
+6. why mouse is inefficient
+7. Some examples that shows the advantages of vim
+    - moving around
+    - macros
+    - plugins
+    - python example
+    - relative line numbers
+    - search and replace
+    - marks
+    - selective copy
+    - registers
+    - quickfix, location list
+
+
+
+## History
+- ed: the standard line editor
+- ex: the standard line editor
+- vi: visual editor
+- vim: vi improved, vimscript
+- neovim: vim improved, lua
+- nano: a simple text editor
+- micro: a simple text editor, nano upgrade
+- pico: a simple text editor
+- emacs: a powerful text editor, elisp - functional programming language
+
+## Creators of the text editors
+- ed: Ken Thompson
+- ex: Bill Joy
+- vi: Bill Joy
+- vim: Bram Moolenaar
+- nano: Chris Allegretta
+- pico: University of Washington
+- emacs: Richard Stallman
+
+## Other text editors
+- vscode
+- intellij
+- kakoune
+- helix
+- webstorm
+- pycharm
+- Nova
+- sublime
+- atom - based on electron
+- eclipse
+- notepad++
+- nano - similar to notpad
+- pico
+- lpace - rust based
+
+## Why people use vim
+- vim is a modal editor
+- vim is a text editor that is "always on"
+- vim is a text editor that is "always on"
+
+## Why home row keys are important
+- home row keys are important because they are the keys that are closest to the fingers
+
+## Why mouse is inefficient
+- mouse is inefficient because it requires the user to move their hand away from the keyboard
+
+## Some examples that shows the advantages of vim
+- moving around
+- macros
+- plugins
+- python example
+- relative line numbers
+- search and replace
+
+
+
+
+References:
+https://www.moolenaar.net/habits.html
+https://youtu.be/XA2WjJbmmoM - Vim without plugins
+
